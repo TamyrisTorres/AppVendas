@@ -32,4 +32,36 @@ class ClienteService(private val context: Context) {
     fun obterClientePorId(id: Int): Cliente? {
         return obterClientes().find { it.id == id }
     }
+
+    fun atualizarCliente(clienteAtualizado: Cliente){
+        val lista = obterClientes().toMutableList()
+        val index = lista.indexOfFirst { it.id == clienteAtualizado.id }
+
+        if (index != -1) {
+            lista[index] = clienteAtualizado
+            val json = gson.toJson(lista)
+            sharedPref.edit().putString(key, json).apply()
+        }
+    }
+
+    fun excluirCliente(id: Int): Boolean{
+        val lista = obterClientes().toMutableList()
+        val iterator = lista.iterator()
+        var clienteRemovido = false
+
+        while (iterator.hasNext()){
+            val cliente = iterator.next()
+            if (cliente.id == id){
+                iterator.remove()
+                clienteRemovido = true
+                break
+            }
+        }
+        if (clienteRemovido){
+            val json = gson.toJson(lista)
+            sharedPref.edit().putString(key, json).apply()
+        }
+
+        return clienteRemovido
+    }
 }

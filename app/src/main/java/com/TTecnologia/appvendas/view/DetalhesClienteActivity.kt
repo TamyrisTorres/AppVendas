@@ -23,8 +23,6 @@ class DetalhesClienteActivity : AppCompatActivity() {
     private lateinit var textEndereco: TextView
     private lateinit var textObservacacao: TextView
     private lateinit var btnEditar: ImageButton
-    private lateinit var btnLigar: Button
-    private lateinit var btnEmail: Button
     private lateinit var btnExcluir: ImageButton
 
     private lateinit var clienteService: ClienteService
@@ -50,8 +48,6 @@ class DetalhesClienteActivity : AppCompatActivity() {
         textEndereco = findViewById(R.id.textEndereco)
         textObservacacao = findViewById(R.id.textObservacacao)
         btnEditar = findViewById(R.id.btnEditar)
-        btnLigar = findViewById(R.id.btnLigar)
-        btnEmail = findViewById(R.id.btnEmail)
         btnExcluir = findViewById(R.id.btnExcluir)
     }
 
@@ -63,7 +59,8 @@ class DetalhesClienteActivity : AppCompatActivity() {
         val clienteId = intent.getIntExtra("CLIENTE_ID", -1)
 
         if (clienteId == -1) {
-            Toast.makeText(this, "Cliente não encontrado", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this,
+                "Cliente não encontrado", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
@@ -90,54 +87,17 @@ class DetalhesClienteActivity : AppCompatActivity() {
             abrirEdicaoCliente()
         }
 
-        btnLigar.setOnClickListener {
-            fazerLigacao()
-        }
-
-        btnEmail.setOnClickListener {
-            enviarEmail()
-        }
-
-        /*btnExcluir.setOnClickListener {
+        btnExcluir.setOnClickListener {
             confirmarExclusao()
-        }*/
+        }
     }
 
    private fun abrirEdicaoCliente() {
         cliente?.let {
-            val intent = Intent(this, EditarClienteActivity::class.java).apply {
-                putExtra("CLIENTE_ID", it.id)
-            }
+            val intent = Intent(this, EditarClienteActivity::class.java)
+            intent.putExtra("CLIENTE_ID", it.id)
             startActivity(intent)
         }
-    }
-
-    private fun fazerLigacao() {
-       /* cliente?.let {
-            val telefone = it.telefone.replace("[^0-9]".toRegex(), "")
-            if (telefone.isNotEmpty()) {
-                val intent = Intent(Intent.ACTION_DIAL).apply {
-                    data = Uri.parse("tel:$telefone")
-                }
-                startActivity(intent)
-            } else {
-                Toast.makeText(this, "Telefone inválido", Toast.LENGTH_SHORT).show()
-            }
-        }*/
-    }
-
-    private fun enviarEmail() {
-       /* cliente?.let {
-            if (it.email.isNotEmpty()) {
-                val intent = Intent(Intent.ACTION_SENDTO).apply {
-                    data = Uri.parse("mailto:${it.email}")
-                    putExtra(Intent.EXTRA_SUBJECT, "Contato - ${it.nomeFantasia}")
-                }
-                startActivity(intent)
-            } else {
-                Toast.makeText(this, "Email não disponível", Toast.LENGTH_SHORT).show()
-            }
-        }*/
     }
 
     private fun confirmarExclusao() {
@@ -152,22 +112,28 @@ class DetalhesClienteActivity : AppCompatActivity() {
     }
 
     private fun excluirCliente() {
-        // Você precisa implementar a função de excluir no ClienteService
-        Toast.makeText(this, "Funcionalidade de exclusão em desenvolvimento", Toast.LENGTH_SHORT).show()
-
-        // Quando implementar, ficaria assim:
-        /*
         cliente?.let {
-            clienteService.excluirCliente(it.id)
-            Toast.makeText(this, "Cliente excluído com sucesso", Toast.LENGTH_SHORT).show()
-            finish()
+            val sucesso = clienteService.excluirCliente(it.id)
+
+            if (sucesso) {
+                Toast.makeText(
+                    this,
+                    "Cliente excluído com sucesso", Toast.LENGTH_SHORT
+                ).show()
+                val intent = Intent(this, ListaClientesActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+                finish()
+            }
+            else{
+                Toast.makeText(this,
+                    "Erro ao excluir cliente", Toast.LENGTH_SHORT).show()
+            }
         }
-        */
     }
 
     override fun onResume() {
         super.onResume()
-        // Recarregar dados se voltar da edição
         carregarDadosCliente()
     }
 }

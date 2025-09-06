@@ -12,6 +12,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppVendas">
         <activity
+            android:name=".view.EditarClienteActivity"
+            android:label="Editar Cliente"
+            android:parentActivityName=".view.DetalhesClienteActivity"
+            android:exported="false" />
+        <activity
             android:name=".view.ListaClientesActivity"
             android:label="Lista de Clientes"
             android:parentActivityName=".view.Home" />

@@ -250,46 +250,17 @@
 
         </androidx.cardview.widget.CardView>
 
-        <!-- Botões de Ação -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center">
-
-            <Button
-                android:id="@+id/btnLigar"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="8dp"
-                android:text="Ligar"
-                android:drawableStart="@drawable/ic_call"
-                android:drawablePadding="8dp" />
-
-            <Button
-                android:id="@+id/btnEmail"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="8dp"
-                android:text="Email"
-                android:drawableStart="@drawable/ic_email"
-                android:drawablePadding="8dp" />
-
-        </LinearLayout>
-
         <!-- Botão Excluir -->
         <Button
             android:id="@+id/btnPedido"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Excluir Cliente"
-            android:textColor="@color/white"
-            android:backgroundTint="@color/purple_200"
+            android:backgroundTint="@color/red"
             android:drawableStart="@drawable/ic_delete"
-            android:drawablePadding="8dp" />
+            android:drawablePadding="8dp"
+            android:text="Novo Pedido"
+            android:textColor="@color/white" />
 
     </LinearLayout>
 
