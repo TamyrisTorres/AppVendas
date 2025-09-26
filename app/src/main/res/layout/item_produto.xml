@@ -1,0 +1,42 @@
+<!-- res/layout/item_produto.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/containerProdutoModelo"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="8dp"
+    android:layout_marginBottom="15dp"
+    android:background="@color/white">
+
+    <EditText
+        android:id="@+id/editQuantidade"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="14dp"
+        android:hint="Qtd"  />
+
+    <EditText
+        android:id="@+id/editNomeProduto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textSize="14dp"
+        android:hint="Nome do produto" />
+
+    <EditText
+        android:id="@+id/editValor"
+        android:layout_width="30dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textSize="14dp"
+        android:hint="R$ 0,00"/>
+
+    <TextView
+        android:id="@+id/editValorTotal"
+        android:layout_width="30dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textSize="14dp"
+        android:hint="R$ 0,00"/>
+
+</LinearLayout>

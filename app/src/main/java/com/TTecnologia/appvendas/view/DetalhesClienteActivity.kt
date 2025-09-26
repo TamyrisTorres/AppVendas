@@ -6,12 +6,15 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageButton
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.TTecnologia.appvendas.R
 import com.TTecnologia.appvendas.model.Cliente
+import com.TTecnologia.appvendas.model.Pedido
 import com.TTecnologia.appvendas.service.ClienteService
+import com.TTecnologia.appvendas.service.PedidoService
 
 class DetalhesClienteActivity : AppCompatActivity() {
 
@@ -22,11 +25,15 @@ class DetalhesClienteActivity : AppCompatActivity() {
     private lateinit var textTelefone: TextView
     private lateinit var textEndereco: TextView
     private lateinit var textObservacacao: TextView
+    private lateinit var dataUltimoPedido: TextView
     private lateinit var btnEditar: ImageButton
     private lateinit var btnExcluir: ImageButton
-
+    private lateinit var btnPedido: Button
     private lateinit var clienteService: ClienteService
+    private lateinit var pedidoService: PedidoService
     private var cliente: Cliente? = null
+
+    private var pedido: Pedido? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,6 +43,7 @@ class DetalhesClienteActivity : AppCompatActivity() {
         initViews()
         initServices()
         carregarDadosCliente()
+        carregarUltimoPedido()
         setupListeners()
     }
 
@@ -49,10 +57,13 @@ class DetalhesClienteActivity : AppCompatActivity() {
         textObservacacao = findViewById(R.id.textObservacacao)
         btnEditar = findViewById(R.id.btnEditar)
         btnExcluir = findViewById(R.id.btnExcluir)
+        btnPedido = findViewById(R.id.btnPedido)
+        dataUltimoPedido = findViewById(R.id.dataUltimoPedido)
     }
 
     private fun initServices() {
         clienteService = ClienteService(this)
+        pedidoService = PedidoService.getInstance(this)
     }
 
     private fun carregarDadosCliente() {
@@ -82,6 +93,38 @@ class DetalhesClienteActivity : AppCompatActivity() {
         }
     }
 
+    private fun carregarUltimoPedido(){
+        val clienteId = intent.getIntExtra("CLIENTE_ID", -1)
+
+        if (clienteId == -1) {
+            Toast.makeText(this,
+                "Cliente não encontrado", Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+
+        pedido = pedidoService.obterUltimoPedidoPorClienteId(clienteId)
+        val containerProdutos = findViewById<LinearLayout>(R.id.containerProdutos)
+        containerProdutos.removeAllViews()
+
+        pedido?.let { pedido ->
+            dataUltimoPedido.text = pedido.data
+            for (item in pedido.itens) {
+                val view = layoutInflater.inflate(R.layout.item_produto_pedido, containerProdutos, false)
+
+                val textQuantidade = view.findViewById<TextView>(R.id.textQuantidade)
+                val textProduto = view.findViewById<TextView>(R.id.textProduto)
+                val textValor = view.findViewById<TextView>(R.id.textValor)
+
+                textQuantidade.text = item.quantidade.toString()
+                textProduto.text = item.produto
+                textValor.text = "R$ %.2f".format(item.valorTotal)
+
+                containerProdutos.addView(view)
+            }
+        }
+    }
+
     private fun setupListeners() {
         btnEditar.setOnClickListener {
             abrirEdicaoCliente()
@@ -89,6 +132,10 @@ class DetalhesClienteActivity : AppCompatActivity() {
 
         btnExcluir.setOnClickListener {
             confirmarExclusao()
+        }
+
+        btnPedido.setOnClickListener {
+            abrirAddPedido()
         }
     }
 
@@ -135,5 +182,16 @@ class DetalhesClienteActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         carregarDadosCliente()
+        //carregarUltimoPedido()
+    }
+
+    private fun abrirAddPedido(){
+        cliente?.let{
+            val intent = Intent(this, PedidoActivity::class.java)
+            intent.putExtra("CLIENTE_ID", it.id)
+            startActivity(intent)
+        }
+
     }
 }
+
